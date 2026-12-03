@@ -1,8 +1,11 @@
+import { dogAgeMonths } from "@/utils/dog-age";
 import { canonicalizeBreedLabel, canonicalizeBreedSelections } from "@/utils/dog-breeds";
 
 type Nullable<T> = T | null | undefined;
 
 export interface DogForPreferenceFilter {
+  birth_month?: Nullable<string>;
+  created_at?: Nullable<string>;
   age_months?: Nullable<number>;
   breed?: Nullable<string>;
   energy_level?: Nullable<string>;
@@ -167,9 +170,10 @@ function matchesAge(dog: DogForPreferenceFilter, preference: PreferenceForDogFil
   const min = preference.preferred_age_min_months;
   const max = preference.preferred_age_max_months;
   if (min === null && max === null || min === undefined && max === undefined) return true;
-  if (dog.age_months === null || dog.age_months === undefined) return false;
-  if (min !== null && min !== undefined && dog.age_months < min) return false;
-  if (max !== null && max !== undefined && dog.age_months > max) return false;
+  const age = dogAgeMonths(dog);
+  if (age === null) return false;
+  if (min !== null && min !== undefined && age < min) return false;
+  if (max !== null && max !== undefined && age > max) return false;
   return true;
 }
 

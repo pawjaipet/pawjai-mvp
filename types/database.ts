@@ -572,6 +572,8 @@ export type Database = {
       dogs: {
         Row: {
           adoption_status: Database["public"]["Enums"]["dog_adoption_status"]
+          birth_month: string | null
+          birth_month_estimated: boolean
           age_months: number | null
           animal_friendly: boolean | null
           background: string | null
@@ -598,6 +600,8 @@ export type Database = {
         }
         Insert: {
           adoption_status?: Database["public"]["Enums"]["dog_adoption_status"]
+          birth_month?: string | null
+          birth_month_estimated?: boolean
           age_months?: number | null
           animal_friendly?: boolean | null
           background?: string | null

@@ -81,7 +81,7 @@ export async function* dogArchive(
       }
       rows.push({ ...dog, shelter: shelters.find(shelter => shelter.id === dog.shelter_id)?.name ?? "", tags: dogTraits.filter(trait => !/media|video/.test(trait.trait_type)).map(trait => ({ type: trait.trait_type, value: trait.trait_value })), images: filenames.join(";"), media_references: media.map(item => item.publicUrl) });
     }
-    add("dogs.csv", strToU8(exportCsv(["id", "name", "shelter_id", "shelter", "adoption_status", "breed", "size", "age_months", "gender", "weight_kg", "energy_level", "background", "tags", "images", "media_references"], rows)));
+    add("dogs.csv", strToU8(exportCsv(["id", "name", "shelter_id", "shelter", "adoption_status", "breed", "size", "birth_month", "birth_month_estimated", "gender", "weight_kg", "energy_level", "background", "tags", "images", "media_references"], rows)));
     add("manifest.json", strToU8(JSON.stringify({ complete, generated_at: new Date().toISOString(), dog_count: dogs.length, limits: "2000 dogs; 10000 photos/traits; 15MB/photo; 500MB/archive; 230 seconds fetching. Unsupported hosts and failed images are listed below.", media: manifest }, null, 2)));
     zip.end();
     while (pending.length) yield pending.shift()!;

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import ts from 'typescript';
+import { loadDogAge } from './dog-age.test.mjs';
 
 function setup(failPhoto = false) {
   const source = readFileSync(new URL('../app/admin/dogs/new/actions.ts', import.meta.url), 'utf8');
@@ -17,6 +18,7 @@ function setup(failPhoto = false) {
   } }; } };
   const getString = (form, key) => String(form.get(key) ?? '');
   const bindings = {
+    parseBirthMonth: loadDogAge().parseBirthMonth,
     getString, getOptionalString: (f,k) => getString(f,k) || null, getOptionalNumber: () => null,
     canonicalizeBreedLabel: v => v, isCanonicalDogBreed: () => true,
     normalizeMediaFiles: () => failPhoto ? [new File(['bad'], 'broken.jpg', { type: 'image/jpeg' })] : [],
@@ -54,4 +56,24 @@ test('a failed photo must not lose selected tags from the saved draft', async ()
   assert.equal(result.status,'error');
   assert.equal(result.dogId,'test-dog');
   assert.equal(saved.tags.length,2);
+});
+
+test('new profile stores a birth month instead of a frozen age', async () => {
+  const {action,form,saved} = setup();
+  form.set('birth_month', '2025-04');
+  form.set('birth_month_estimated', 'true');
+  const result = await action({},form);
+  assert.equal(result.status,'success');
+  assert.equal(saved.dogs[0].birth_month,'2025-04-01');
+  assert.equal(saved.dogs[0].birth_month_estimated,true);
+  assert.equal('age_months' in saved.dogs[0],false);
+});
+
+test('future birth month returns a field error before any profile is inserted', async () => {
+  const {action,form,saved} = setup();
+  form.set('birth_month','2999-01');
+  const result = await action({},form);
+  assert.equal(result.status,'error');
+  assert.match(result.fieldErrors.birth_month,/future/);
+  assert.equal(saved.dogs.length,0);
 });

@@ -1,3 +1,4 @@
+import { dogAgeMonths } from "@/utils/dog-age";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -223,7 +224,7 @@ export default async function DogProfilePage({
     >
       <JsonLd
         data={dogProfileJsonLd({
-          age: ageLabel(dog.age_months),
+          age: ageLabel(dogAgeMonths(dog)),
           breed: breedLabel,
           description: dogDescription,
           gender: genderLabel,
@@ -292,7 +293,7 @@ export default async function DogProfilePage({
 
         {/* 2x2 stats grid */}
         <div className="grid grid-cols-2 gap-[10px] mt-[18px]">
-          <StatCard label="Age" value={ageLabel(dog.age_months)} />
+          <StatCard label="Age" value={ageLabel(dogAgeMonths(dog))} />
           <StatCard label="Gender" value={genderLabel} />
           <StatCard label="Size" value={sizeLabel} />
           <StatCard label="Weight" value={dog.weight_kg ? `${dog.weight_kg} Kg` : "Unknown"} />

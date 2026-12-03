@@ -1,4 +1,6 @@
 "use client";
+import { dogAgeMonths } from "@/utils/dog-age";
+
 
 import { useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
@@ -114,7 +116,7 @@ export default function SwipeDogCard({
 
   const primaryTags: string[] = [
     breedDisplay,
-    ageLabel(dog.age_months) ?? "",
+    ageLabel(dogAgeMonths(dog)) ?? "",
     dog.gender === "unknown" ? "Unknown" : dog.gender === "male" ? "Male" : "Female",
   ].filter(Boolean);
 

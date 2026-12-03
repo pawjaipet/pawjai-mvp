@@ -114,7 +114,7 @@ async function upsertDog(supabase, shelterId, record) {
     shelter_id: shelterId,
     name: record.name,
     gender: record.gender,
-    age_months: record.age_months,
+    ...(record.birth_month ? { birth_month: `${record.birth_month.slice(0, 7)}-01`, birth_month_estimated: record.birth_month_estimated !== false } : {}),
     background: record.background,
     special_needs: record.special_needs,
     adoption_status: record.adoption_status,
@@ -149,7 +149,7 @@ async function upsertDog(supabase, shelterId, record) {
 
   const { data: insertedDog, error: insertError } = await supabase
     .from("dogs")
-    .insert(dogPayload)
+    .insert({ ...dogPayload, ...(!record.birth_month ? { age_months: record.age_months } : {}) })
     .select("id")
     .single();
 

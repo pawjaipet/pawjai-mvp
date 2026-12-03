@@ -1,5 +1,7 @@
 "use server";
 
+import { parseBirthMonth } from "@/utils/dog-age";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { execFile } from "node:child_process";
@@ -661,7 +663,9 @@ export async function updateDogProfileAction(
   const name = getString(formData, "name");
   const shelterId = getString(formData, "shelter_id");
   const breed = canonicalizeBreedLabel(getOptionalString(formData, "breed"));
-  const ageMonths = getOptionalNumber(formData, "age_months");
+  let birthMonth: string | null = null;
+  try { birthMonth = parseBirthMonth(getString(formData, "birth_month")); }
+  catch (error) { fieldErrors.birth_month = (error as Error).message; }
   const weightKg = getOptionalNumber(formData, "weight_kg");
   const coverMediaId = getString(formData, "cover_media_id");
   const mediaOrderIds = getStringValues(formData, "media_order");
@@ -674,9 +678,6 @@ export async function updateDogProfileAction(
   if (!shelterId) fieldErrors.shelter_id = "Choose a shelter for this dog.";
   if (!breed || !isCanonicalDogBreed(breed)) {
     fieldErrors.breed = "Choose a breed from the shared PawJai breed list.";
-  }
-  if (Number.isNaN(ageMonths) || (typeof ageMonths === "number" && ageMonths < 0)) {
-    fieldErrors.age_months = "Age must be a non-negative number of months.";
   }
   if (Number.isNaN(weightKg) || (typeof weightKg === "number" && weightKg < 0)) {
     fieldErrors.weight_kg = "Weight must be a non-negative number.";
@@ -734,7 +735,8 @@ export async function updateDogProfileAction(
 
   const dogPayload: DogUpdate = {
     adoption_status: adoptionStatus,
-    age_months: ageMonths,
+    birth_month: birthMonth,
+    birth_month_estimated: formData.get("birth_month_estimated") === "true",
     animal_friendly: getBoolean(formData, "animal_friendly"),
     background: getOptionalString(formData, "background"),
     breed,

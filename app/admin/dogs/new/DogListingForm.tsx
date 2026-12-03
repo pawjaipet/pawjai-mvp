@@ -1,5 +1,8 @@
 "use client";
 
+import BirthMonthInput from "@/components/dogs/BirthMonthInput";
+
+
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { Save } from "lucide-react";
@@ -193,7 +196,7 @@ function fileInputClass(error?: string, accent = "file:bg-[#cd8188]") {
 }
 
 const fieldErrorLabels: Record<string, string> = {
-  age_months: "Age in months",
+  birth_month: "Birth month and year",
   cover_media_key: "Cover media",
   media_files: "Uploaded media files",
   name: "Dog name",
@@ -587,15 +590,9 @@ export default function DogListingForm({
             />
           </div>
 
-          <Field label="Age in months" error={state.fieldErrors?.age_months}>
-            <input
-              name="age_months"
-              type="number"
-              min="0"
-              className={inputClass(state.fieldErrors?.age_months)}
-              placeholder="36"
-            />
-          </Field>
+          <Field label="Birth month and year" error={state.fieldErrors?.birth_month}>
+              <BirthMonthInput error={state.fieldErrors?.birth_month} className={inputClass(state.fieldErrors?.birth_month)} />
+            </Field>
 
           <Field label="Weight in kg" error={state.fieldErrors?.weight_kg}>
             <input

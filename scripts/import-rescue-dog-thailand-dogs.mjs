@@ -346,7 +346,8 @@ async function findShelterId(supabase) {
 async function upsertDogRow(supabase, shelterId, dog) {
   const payload = {
     adoption_status: "available",
-    age_months: dog.ageMonths,
+    birth_month: dog.birthDate ? `${dog.birthDate.slice(0, 7)}-01` : null,
+    birth_month_estimated: true,
     animal_friendly: dog.goodWithDogs ?? null,
     background: dog.background,
     breed: dog.breed,

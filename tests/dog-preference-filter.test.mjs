@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
 import test from "node:test";
 import ts from "typescript";
+import { loadDogAge } from "./dog-age.test.mjs";
 
 function loadDogBreeds() {
   const source = readFileSync(new URL("../utils/dog-breeds.ts", import.meta.url), "utf8");
@@ -34,6 +35,7 @@ function loadDogPreferenceFilter() {
     module,
     require: (specifier) => {
       if (specifier === "@/utils/dog-breeds") return loadDogBreeds();
+      if (specifier === "@/utils/dog-age") return loadDogAge();
       throw new Error(`Unexpected test import: ${specifier}`);
     },
   });
@@ -97,6 +99,14 @@ const dogs = [
     special_needs: null,
   },
 ];
+
+test("age filters use birth month rather than the old stored age", () => {
+  const { filterDogsByPreferences } = loadDogPreferenceFilter();
+  const { currentMonth } = loadDogAge();
+  const dog = { id: "newborn", birth_month: `${currentMonth()}-01`, age_months: 96 };
+  assert.equal(filterDogsByPreferences([dog], [], { preferred_age_min_months: 0, preferred_age_max_months: 1 }).length, 1);
+  assert.equal(filterDogsByPreferences([dog], [], { preferred_age_min_months: 12, preferred_age_max_months: 120 }).length, 0);
+});
 
 const traits = [
   { dog_id: "match", trait_type: "protectiveness", trait_value: "Highly protective" },

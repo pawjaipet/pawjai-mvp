@@ -1,3 +1,4 @@
+import { dogAgeMonths } from "@/utils/dog-age";
 import Link from "next/link";
 import ImageWithFallback from "./ImageWithFallback";
 import type { DogWithCover } from "@/types/database";
@@ -55,12 +56,12 @@ export default function DogCard({ dog }: { dog: DogWithCover }) {
 
         {/* Tags row */}
         <div className="flex flex-wrap gap-[5px] mt-[8px]">
-          {dog.age_months !== null && (
+          {dogAgeMonths(dog) !== null && (
             <span
               className="text-[11px] rounded-full px-[8px] py-[2px]"
               style={{ background: "#d6c8ad", color: "#65584f", fontFamily: "Montserrat, sans-serif" }}
             >
-              {ageLabel(dog.age_months)}
+              {ageLabel(dogAgeMonths(dog))}
             </span>
           )}
           {dog.gender && dog.gender !== "unknown" && (

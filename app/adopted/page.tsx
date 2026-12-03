@@ -1,3 +1,4 @@
+import { dogAgeMonths } from "@/utils/dog-age";
 import ProtectedRouteGate from "@/components/auth/ProtectedRouteGate";
 import AdoptedPetPassport, { type AdoptedPetPassportData } from "@/components/adopted/AdoptedPetPassport";
 import { ensureAdopterForUser } from "@/utils/adopter";
@@ -250,7 +251,7 @@ async function getAdoptedPets(adopterId: string): Promise<AdoptedPetPassportData
     const appointment = appointmentMap.get(dog.id);
     return [{
       adoptionDate: appointment?.appointment_date ?? null,
-      ageMonths: dog.age_months,
+      ageMonths: dogAgeMonths(dog),
       allergies: careRecord?.allergies ?? null,
       breed: canonicalizeBreedLabel(dog.breed),
       careTimeline: dogTimeline.map((event) => ({

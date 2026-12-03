@@ -26,7 +26,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ kind
       return new Response(exportCsv([...columns, "dog", "shelter"], enriched), { headers: { ...headers, "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="pawjai-visits.csv"' } });
     }
     const [dogs, photos, traits, shelters] = await Promise.all([
-      readExportRows(db, "dogs", "id,name,breed,size,age_months,gender,adoption_status,shelter_id,weight_kg,energy_level,background", 2000),
+      readExportRows(db, "dogs", "id,name,breed,size,birth_month,birth_month_estimated,gender,adoption_status,shelter_id,weight_kg,energy_level,background", 2000),
       readExportRows(db, "dog_photos", "id,dog_id,public_url,storage_path,is_cover,sort_order", 10000),
       readExportRows(db, "dog_traits", "id,dog_id,trait_type,trait_value", 10000),
       readExportRows(db, "shelters", "id,name", 1000),

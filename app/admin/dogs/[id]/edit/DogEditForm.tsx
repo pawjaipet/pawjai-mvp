@@ -1,5 +1,8 @@
 "use client";
 
+import BirthMonthInput from "@/components/dogs/BirthMonthInput";
+import { birthMonthFromLegacy } from "@/utils/dog-age";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
@@ -179,7 +182,7 @@ function inputClass(error?: string) {
 
 function formatFieldErrorLabel(key: string) {
   const labels: Record<string, string> = {
-    age_months: "Age in months",
+    birth_month: "Birth month and year",
     dog_id: "Dog profile",
     name: "Dog name",
     shelter_id: "Shelter",
@@ -613,15 +616,8 @@ export default function DogEditForm({
               </select>
             </Field>
 
-            <Field label="Age in months" error={state.fieldErrors?.age_months}>
-              <input
-                name="age_months"
-                type="number"
-                min="0"
-                className={inputClass(state.fieldErrors?.age_months)}
-                defaultValue={dog.age_months ?? ""}
-                placeholder="36"
-              />
+            <Field label="Birth month and year" error={state.fieldErrors?.birth_month}>
+              <BirthMonthInput value={dog.birth_month === undefined ? birthMonthFromLegacy(dog.age_months, dog.created_at) : dog.birth_month} estimated={dog.birth_month_estimated ?? true} error={state.fieldErrors?.birth_month} className={inputClass(state.fieldErrors?.birth_month)} />
             </Field>
 
             <Field label="Weight in kg" error={state.fieldErrors?.weight_kg}>

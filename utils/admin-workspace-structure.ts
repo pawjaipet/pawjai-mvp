@@ -250,7 +250,7 @@ export const adminDogDraftWorkflow: AdminDogDraftWorkflow = {
         },
         { label: "Gender", options: ["Unknown", "Male", "Female"], type: "select" },
         { label: "Size", options: ["Small", "Medium", "Large"], type: "choice" },
-        { label: "Age in months", type: "number" },
+        { label: "Birth month and year", type: "text" },
         { label: "Weight in kg", type: "number" },
         { label: "My Story", type: "textarea" },
         { label: "Medical needs shown on profile", type: "textarea" },

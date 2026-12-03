@@ -59,12 +59,7 @@ async function getMatchingDogs(
   if (!advancedMatching && !hasSavedDogSocialChoice(preference) && preference?.good_with_dogs !== null && preference?.good_with_dogs !== undefined) dogQuery = dogQuery.eq("good_with_dogs", preference.good_with_dogs);
   if (!advancedMatching && preference?.good_with_cats !== null && preference?.good_with_cats !== undefined) dogQuery = dogQuery.eq("good_with_cats", preference.good_with_cats);
   if (!advancedMatching && preference?.good_with_kids !== null && preference?.good_with_kids !== undefined) dogQuery = dogQuery.eq("good_with_kids", preference.good_with_kids);
-  if (!advancedMatching && preference?.preferred_age_min_months !== null && preference?.preferred_age_min_months !== undefined) {
-    dogQuery = dogQuery.gte("age_months", preference.preferred_age_min_months);
-  }
-  if (!advancedMatching && preference?.preferred_age_max_months !== null && preference?.preferred_age_max_months !== undefined) {
-    dogQuery = dogQuery.lte("age_months", preference.preferred_age_max_months);
-  }
+  // Age is calculated from birth month by the shared preference filter below.
   if (
     !advancedMatching && preference?.preferred_special_needs?.length === 1 &&
     preference.preferred_special_needs[0] === "No special needs preferred"

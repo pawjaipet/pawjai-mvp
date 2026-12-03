@@ -1,5 +1,7 @@
 "use server";
 
+import { parseBirthMonth } from "@/utils/dog-age";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { execFile } from "node:child_process";
@@ -787,7 +789,9 @@ export async function createDogListingAction(
   const accessRedirectPath = returnTo.startsWith("/admin") || returnTo.startsWith("/admindraft") || returnTo.startsWith("/shelter/")
     ? returnTo.replace(/^\/admindraft/, "/admin")
     : "/admin";
-  const ageMonths = getOptionalNumber(formData, "age_months");
+  let birthMonth: string | null = null;
+  try { birthMonth = parseBirthMonth(getString(formData, "birth_month")); }
+  catch (error) { fieldErrors.birth_month = (error as Error).message; }
   const weightKg = getOptionalNumber(formData, "weight_kg");
   const mediaFiles = normalizeMediaFiles(formData);
   // Large media travels directly to private storage, avoiding the host's request limit.
@@ -836,9 +840,6 @@ export async function createDogListingAction(
     fieldErrors.breed = "Choose a breed from the shared PawJai breed list.";
   }
 
-  if (Number.isNaN(ageMonths) || (typeof ageMonths === "number" && ageMonths < 0)) {
-    fieldErrors.age_months = "Age must be a non-negative number of months.";
-  }
 
   if (Number.isNaN(weightKg) || (typeof weightKg === "number" && weightKg < 0)) {
     fieldErrors.weight_kg = "Weight must be a non-negative number.";
@@ -939,7 +940,8 @@ export async function createDogListingAction(
 
   const dogPayload: DogInsert = {
     adoption_status: initialAdoptionStatus,
-    age_months: ageMonths,
+    birth_month: birthMonth,
+    birth_month_estimated: formData.get("birth_month_estimated") === "true",
     animal_friendly: getBoolean(formData, "animal_friendly"),
     background: getOptionalString(formData, "background"),
     breed,
