@@ -5,6 +5,7 @@ import { createClient } from "@/utils/supabase/server";
 import { ensureAdopterForUser } from "@/utils/adopter";
 import { fetchActiveAds } from "@/utils/ads";
 import { buildDogMediaItems, normalizeDogMediaUrl } from "@/utils/dog-media";
+import { applyDogStudioCover } from "@/utils/dog-studio-covers";
 import {
   filterDogsByPreferences,
   hasActiveDogPreference,
@@ -151,10 +152,10 @@ async function getMatchingDogs(
         shelter_name: shelterMap.get(d.shelter_id)?.name ?? null,
         photos: photosForDog,
         traits: [],
-        media: buildDogMediaItems({
+        media: applyDogStudioCover(d.id, d.adoption_status, buildDogMediaItems({
           photos: photosForDog,
           traits: traitsForDog,
-        }),
+        })),
         video: videoForDog
           ? {
             public_url: normalizeDogMediaUrl(videoForDog.public_url) ?? videoForDog.public_url,

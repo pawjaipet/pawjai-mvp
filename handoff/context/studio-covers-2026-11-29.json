@@ -1,0 +1,472 @@
+{
+  "inventoryChecked": "2026-11-29",
+  "totalDogs": 58,
+  "availableDogs": 56,
+  "editedCovers": 23,
+  "reviewed": [
+    {
+      "dogId": "72e7c43d-ea1c-48e7-bdda-76282f68428a",
+      "name": "Alan",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/dog-40-photoc.jpg",
+      "sourceSha256": "06fb36da234f2564947a763fe856175e913c2bb477ae2494a52e4b00cf8a5cb2"
+    },
+    {
+      "dogId": "bec675d9-0972-46e7-b697-06fe6101e0f4",
+      "name": "Ariela",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/ede07ec7-004a-4f7e-b1cf-c0e78b202bf4/ariela-dog42-photoa.jpg",
+      "sourceSha256": "69448729a982a38da72a06efe41c59c0c8ea6c71898064b1f6ae70b6f38d2d7e"
+    },
+    {
+      "dogId": "35fe263f-554b-4dfc-a038-aef05d092f5e",
+      "name": "Aurora",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/c26dd7ac-2345-496f-85a7-56d42258a58e/aurora-dog41-photoa.jpg",
+      "sourceSha256": "64d7b3419bcef588e4c1a6a7def484042a287e16a3daae3596f01ad1bb945b61"
+    },
+    {
+      "dogId": "e0c4f043-f1a1-4559-a42b-9b39ffe5cff7",
+      "name": "Back",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/back-dog35-photoa.jpg",
+      "sourceSha256": "c0c25330307cdb2a6f9a0a099046195a56c87980fe416ccd23279d9439bd9036"
+    },
+    {
+      "dogId": "3d20968e-c2d8-44c1-9507-6eeffa059cf4",
+      "name": "Bella",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/419ca8e8-6120-4ce0-8098-7a9019e085cc/bella-dog43-photoa.jpg",
+      "sourceSha256": "3ace6113adc736c6a5ff21bf2a790f6e72f40fb752e4722258d7a521036bc6a1"
+    },
+    {
+      "dogId": "9bc1fd5b-80a6-43a4-b373-38401b34fe62",
+      "name": "Bow",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/bow/02-may-19-2026-3.jpg",
+      "sourceSha256": "166bc031e4fea7bce5d1ff2a10a53f3dc34c02bc34ca42c9f34cadf497cdc78e"
+    },
+    {
+      "dogId": "732285b0-3d60-4e4e-b739-d9b48f1c93f7",
+      "name": "Butcher",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/butcher-dog62-photoa.jpg",
+      "sourceSha256": "1ae33eceabd662a28d1fea2b20d38d6792f78b0ce0c7f4febd64782767998d60"
+    },
+    {
+      "dogId": "118f9254-aa74-42fe-9f82-55811bf1f889",
+      "name": "Chai-Yo",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/6ebc0000-8ea9-4b6a-ae2e-bb8f137438d8/chai-yo-dog44-photoa.jpg",
+      "sourceSha256": "7787fbde24eb802bbcc8ac978dc19fcf613c97496cc4b5aab555760b0f7378c7"
+    },
+    {
+      "dogId": "eb78a261-7d67-412e-903a-4b817d3f661a",
+      "name": "CJ",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/cj/03-may-19-2026-3.jpg",
+      "sourceSha256": "0d1f3404cc99bb4a09faec034f0d2c5d2ccfd42e8966b4072c0377f244f060da"
+    },
+    {
+      "dogId": "065d6a6c-0029-4339-b39b-1bfa679e6e5d",
+      "name": "Daniel",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/9c280d13-e9ea-4dc4-bf6e-dd970cf53637/daniel-dog45-photoa.jpg",
+      "sourceSha256": "7f42540f41b81e9e45b8d3986518653812f63955eaa23546fde90e5158eb7571"
+    },
+    {
+      "dogId": "b75c4df0-ec14-43bc-a1d2-f322ffe97059",
+      "name": "Demi",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/3ed3427c-5087-4dfe-a0cc-3b8419b40f41/demi-dog47-photoa.jpg",
+      "sourceSha256": "c6513c5e76c277a827f176166f78d504cf16562663ab6348b792f42756655b99"
+    },
+    {
+      "dogId": "9789ad42-59c3-4416-a47c-6ebe5e8ef96b",
+      "name": "Dotti",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/3220bd7c-95cc-4975-bbdc-8598c3b8f776/dotti-dog51-photoa.jpg",
+      "sourceSha256": "549dfe6b1b995e7cbd691e8b350423e632e84aae4ab76971077ad8af23486769"
+    },
+    {
+      "dogId": "eae44625-ab79-4604-9f68-585f95d135b0",
+      "name": "Dove",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/3d944d22-6031-427a-bb57-77ac12c77d63/dove-dog46-photoa.jpg",
+      "sourceSha256": "3a6335e957b2eaa9fc84f6a6e38730416d44bfcd9c99ff1336486c42f1c15ad9"
+    },
+    {
+      "dogId": "aed72b37-6475-4241-b74d-589f2ba4dfa7",
+      "name": "Gorya",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/gorya/01-may-19-2026-1.jpg",
+      "sourceSha256": "a0cf9a19ced3dd332bdaa72b5c7a8ccfe3e9ecf66429e4933a532d793eccc042"
+    },
+    {
+      "dogId": "eb66e126-2837-4b3f-a782-f672399d7e4a",
+      "name": "Green",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/green-dog33-photoa.jpg",
+      "sourceSha256": "9127c39e60565c20e34da5043b9dfd41de2be4dfab34923277dec197e21d0137"
+    },
+    {
+      "dogId": "508b1ff8-5cf3-4d8d-8462-864c54e40ab9",
+      "name": "Jessica",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/97df568c-d1ba-4d71-b10e-a7e09711401e/jessica-dog59-photoa.jpg",
+      "sourceSha256": "f7e5462e87aeeb85ed95480e24457aad8ab94a9a715c5721521d13fbb0839a00"
+    },
+    {
+      "dogId": "de0559b4-426f-4f5b-8a53-b7859d81d68d",
+      "name": "Jollie",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/94d22f05-7826-4261-9789-f3e66d95c567/jollie-dog42-photoa.jpg",
+      "sourceSha256": "e15e4104b80298017492d0663cb33b831aa63f4f43919ff9608f82995c0efadf"
+    },
+    {
+      "dogId": "b8176f64-ae8d-4369-a48a-08cec402f527",
+      "name": "Marshmallow",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/f440fd13-bf2d-4c5b-b8d7-1fbaed7dbe67/marshmallow-dog48-photoa.jpg",
+      "sourceSha256": "49020a5154bf86e484e2f5a8f29b2a55701b55df381e41913a8bfd82a87ca481"
+    },
+    {
+      "dogId": "798e5c7b-28b3-415f-85b6-e08217be093b",
+      "name": "Nadine",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/nadine/01-june-09-2026-1.jpg",
+      "sourceSha256": "52e7db34255cbcc5b0a1d8cf3dae2919e732cc3a0fb7186ba68c8e171ad6e3aa"
+    },
+    {
+      "dogId": "7085232d-41d1-4a64-8ae4-f3b4cfa4ad86",
+      "name": "Nam oi",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/0cf5bc14-3a75-4075-a867-4f36b83d2290/nam-oi-dog53-photoa.jpg",
+      "sourceSha256": "5e3c613f8ede4640c78bf39751f400c73eb1c4f717378cccaa0a6ae9a5740338"
+    },
+    {
+      "dogId": "f9ef6e6c-db3d-4316-a98c-b38953469d54",
+      "name": "Nana",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/nana/03-photo-9-5-2569-be-16-28-40.jpg",
+      "sourceSha256": "1e98625071e85754b1b6ec55b7036b37b46c3f18da32e9fa383a238aed4009cc"
+    },
+    {
+      "dogId": "126a9365-76e1-4b69-a64c-b486e4b6d2ea",
+      "name": "Nash",
+      "decision": "keep-original",
+      "reason": "Video cover: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/nash/04-video-10-5-2569-be-11-05-38.mp4",
+      "sourceSha256": null
+    },
+    {
+      "dogId": "ab3d732d-bdd1-45e1-b10d-bfcee43d4f91",
+      "name": "Nicola",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/nicola/02-june-08-2026-2.jpg",
+      "sourceSha256": "c18a103ec538b75fcf7a8a1c9aa770b014e97faccc5ac71c924bdc93935c357b"
+    },
+    {
+      "dogId": "acb69e90-a863-4b4f-9872-6dec5b4ced77",
+      "name": "Nid",
+      "decision": "keep-original",
+      "reason": "Adopted listing: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/nid/01-june-09-2026-1.jpg",
+      "sourceSha256": "11da1ab54bf24a38e6f5a9b96f2e12cd6c3dddecc84621c561fbb2dd3601299c"
+    },
+    {
+      "dogId": "73a31e03-bc57-4348-8edb-3268e39cee09",
+      "name": "Omega",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/6974707c-98f5-4dc6-bbc0-3cbdddaed1ca/omega-dog58-photoa.jpg",
+      "sourceSha256": "94c01ffcc89aef7aa173a70cf7602818a5951768cf4de624d3a8167a024d1d74"
+    },
+    {
+      "dogId": "95c19ce7-f8b9-464d-b9c6-9e3aa94a7c41",
+      "name": "Poo",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/poo-dog32-photoa.jpg",
+      "sourceSha256": "211e3168bf08706062dcc2b4613985e71dfc2cb7500312dac7103b3679ad6471"
+    },
+    {
+      "dogId": "1caf57b3-f668-4946-9066-74611d1ec499",
+      "name": "Rambo",
+      "decision": "keep-original",
+      "reason": "Video cover: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/rambo/07-june-09-2026-3.mp4",
+      "sourceSha256": null
+    },
+    {
+      "dogId": "62f8dcfe-1d83-4743-a205-457e9400760d",
+      "name": "Roselyn",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/roselyn/05-may-19-2026-2.jpg",
+      "sourceSha256": "7cd42712949d6f416f62f4ef85d4ae411c8bbab231e0e9bb0292bc4dcaaa6ca3"
+    },
+    {
+      "dogId": "fdfd7d23-6a2d-49af-ba12-d7b869391798",
+      "name": "Sky",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/54771b68-879e-4ca4-88ad-9c9274fab91a/sky-dog49-photoa.jpg",
+      "sourceSha256": "0f8633502c4b5e6f3df3ed0532c8929cb0825d01474d6b451e13a633b53c6922"
+    },
+    {
+      "dogId": "232da4af-0e4e-458c-ab5c-48960bc7c751",
+      "name": "Smokey",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/smokey-dog61-photoa.jpg",
+      "sourceSha256": "af5fe8bdf982ffc0f1c07b323d6975296c9bb1351f3b28e94382642c30578821"
+    },
+    {
+      "dogId": "67c96c55-8740-44ee-92a0-f39e37bd7d7f",
+      "name": "Spike",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/3c1a2021-9b56-44fe-ae4e-3128a35296a1/spike-dog50-photoa.jpg",
+      "sourceSha256": "a683ce0ec1a46f5f7956825c57e78b94bd11a2f861ae2bac9ffe7e1f49d12645"
+    },
+    {
+      "dogId": "8b56232b-36dc-4ee4-9c55-9b84b633ed83",
+      "name": "Swing",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/swing-dog35-photob.jpg",
+      "sourceSha256": "e5c28496eec2d9aa7714f04d52cc6a35351c39357f51bd8a13bb7c6fa162e37b"
+    },
+    {
+      "dogId": "441c19de-8419-4aa1-b2d5-2e1a7570ffb8",
+      "name": "Taengkwa",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/taengkwa-dog36-photoa.jpg",
+      "sourceSha256": "a0d1e5bff89882e5874706c0b6e9286ee8f84b5a07e3e138c8054adb636c3cbf"
+    },
+    {
+      "dogId": "0d7d6b35-9265-4ffd-afd7-a32359f584eb",
+      "name": "Thalia",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/rescue-dog-thailand/thalia/01-may-19-2026-1.jpg",
+      "sourceSha256": "773d59a5abf960d908159df99c918121c8e365bb8865fbf8e511ba95097b4f8b"
+    },
+    {
+      "dogId": "4dbb2003-5d05-4deb-a043-ac48302df638",
+      "name": "Tua-dam",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/169c466b-fd24-48a5-a083-1c1ebc27b311/tua-dam-dog56-photoa.jpg",
+      "sourceSha256": "46179cb0135be15684daa2362f9d61a09dea948e080c477bbe621ec70ad114ac"
+    },
+    {
+      "dogId": "7c76d375-2326-4793-bd99-28fa9519232b",
+      "name": "Tua-lheung",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/0a5ab875-1008-4238-bce2-29d1b6013f63/tua-lheung-dog57-photoa.jpg",
+      "sourceSha256": "0eeabb3bafcb1a52d05e1372ffa24a46f7fc9ace554ca23ebef67204fa0e08db"
+    },
+    {
+      "dogId": "c1116ce7-e5e4-4928-8d77-aaa11fede70e",
+      "name": "Tua-tom",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/9ecd7f90-8464-4e8a-a5b7-c430c9f81bf1/tua-tom-dog56-photoa.jpg",
+      "sourceSha256": "4678eb9a57ac5a1bc8451612056b46107e3ed525b5992701ff2443a7b59feb2c"
+    },
+    {
+      "dogId": "ad5cc518-62be-4b9b-a97c-5ec20acaad9c",
+      "name": "Tubtim",
+      "decision": "keep-original",
+      "reason": "Adopted listing: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/dog-rescue-maephim/tubtim/01-img-2019.jpg",
+      "sourceSha256": "f3fa03b61b9f9ad2254aa8f21c5f766058e87544c5e3f5b6de5b5b3e6426846c"
+    },
+    {
+      "dogId": "4dcd776e-b16b-4b3c-b9f6-6aaa48d5883f",
+      "name": "Tulip",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/30ef97c7-c2dd-4965-8f21-be5b5212c578/tulip-dog54-photoa.jpg",
+      "sourceSha256": "3306feec7e00be7998dbd684315f485f10d7a82818602b9e0fbac1d4520afb10"
+    },
+    {
+      "dogId": "63542cfc-0746-49f2-8799-e68815cd01cd",
+      "name": "Tun",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/ae2696c6-6791-4890-b5ed-1b2f20b7be38/tun-dog52-photoa.jpg",
+      "sourceSha256": "25dc25d57c1744f0baeb1a257c691a632e8855f93ea08a20c9e6f0645de96853"
+    },
+    {
+      "dogId": "dc9a9f37-de7f-45f4-b7ab-d4ebe7b77e7c",
+      "name": "White Egg",
+      "decision": "keep-original",
+      "reason": "Original retained: low-resolution photo; generated fur/body detail did not preserve the source well enough.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/white-egg-dog40-photoa.jpg",
+      "sourceSha256": "0093413ef451a05abab3c05ce5948b8f5807ce869722fe06ad25807dae271ec9"
+    },
+    {
+      "dogId": "6c390362-2462-4c09-ab77-017b4841240d",
+      "name": "เจ้าพระยา (Jao Praya)",
+      "decision": "keep-original",
+      "reason": "Video cover: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/jao-praya-dog64-video.mp4",
+      "sourceSha256": null
+    },
+    {
+      "dogId": "e23e7417-e980-4eda-a4f2-7dab8946a168",
+      "name": "ดำ (dum)",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/dog1A.jpg",
+      "sourceSha256": "4fda0a01b2bd115cf05066033d3dbfc80ad7cee713300be9776f1725937dcce8"
+    },
+    {
+      "dogId": "074dc07e-011f-4c8f-a6b8-8d85eab6882d",
+      "name": "ตัวแดง (Tua Daang)",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/tua-daang-dog15-photoe.jpg",
+      "sourceSha256": "e0bf6feab33b77ff73c3b5386ca6d441821493ddce7901f23cc8cf85a2fd7e7c"
+    },
+    {
+      "dogId": "f7835a48-1349-4b8c-8c51-0239aedff736",
+      "name": "ทองขาว (thong khao)",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/dog3A.jpg",
+      "sourceSha256": "a9e441e19bea7ac6aa048ccfd2c03221a70430cb2abc922687d80d64edf49e36"
+    },
+    {
+      "dogId": "9542938b-b6f2-4fc0-9603-d9687c49af8e",
+      "name": "ทองดำ (Tong Dum)",
+      "decision": "keep-original",
+      "reason": "Video cover: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/tong-dum-dog13-videoa.mp4",
+      "sourceSha256": null
+    },
+    {
+      "dogId": "ffd178e1-1cce-4065-982a-6f8d30ed8390",
+      "name": "บ่อปรือ (bobhu)",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/dog2B.jpg",
+      "sourceSha256": "d0df9acbfebe17bdf0d3e79787cefe50b939430c6c292915ae332497e4e1dea2"
+    },
+    {
+      "dogId": "b9d58156-62a1-48f7-9fab-d7ddae6189b6",
+      "name": "มะม่วง (mango)",
+      "decision": "keep-original",
+      "reason": "Video cover: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/mango-dog57-video.mp4",
+      "sourceSha256": null
+    },
+    {
+      "dogId": "c3cad952-8208-4577-8841-d250a870fa64",
+      "name": "แมน (maan)",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/dog4A.jpg",
+      "sourceSha256": "8ccbf9d53a796744ae1b20930130a9a44eb0f21f7fc70a3a951cb1889484142f"
+    },
+    {
+      "dogId": "f4ffc158-5a05-431a-b21f-a87f92516bdd",
+      "name": "แม่น้ำ (River)",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/river-dog65-photoa.jpg",
+      "sourceSha256": "15f42f5ca8593b9b59a23fbf97c985bfc540de222fdcdc25a8693009fd4fdf5e"
+    },
+    {
+      "dogId": "ee95f50c-9afb-46c0-bd78-f7daf5602562",
+      "name": "ยะลา (yala)",
+      "decision": "keep-original",
+      "reason": "Original retained: generated skin/fur detail changed too much.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/yala-dog16-photoa.jpg",
+      "sourceSha256": "d2492799acf27299ee8d04985c887fa355976d88a778396afc0a0622280dc85f"
+    },
+    {
+      "dogId": "dae95e1f-5fe1-4a2e-8598-b85d2e5e085a",
+      "name": "ยุ่น",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/dog-39-photob.jpg",
+      "sourceSha256": "c1b6ea369dcd45324cbb8e58cdb78a6d0514b559453405075dc051af74eab7e1"
+    },
+    {
+      "dogId": "a6dc4fd9-bfa6-40bc-9bb7-d8a13b5f93cb",
+      "name": "วอน",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/dog-17-photoa.jpg",
+      "sourceSha256": "14f8401efde15ad5e88373e40a32a98612994fa7f58b631ae89042a9b487f65a"
+    },
+    {
+      "dogId": "7b0f390e-93ec-435b-a2fc-31f86712a865",
+      "name": "หลง (Lhong)",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/lhong-dog60-photoa.jpg",
+      "sourceSha256": "926b7184ca40023aae76d46de277ec12769ce595c5c7d8473ae4a560ce34a119"
+    },
+    {
+      "dogId": "7116098c-b4bf-4390-8f91-26e2b82bf4d5",
+      "name": "หางดำ (black tail)",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/black-tail-dog59-photoa.jpg",
+      "sourceSha256": "52bd9cf765228729f5e2a0bf3c5ebf66b08ab32181f0fba90ec8da1c9caac846"
+    },
+    {
+      "dogId": "76c5953d-27f4-4221-b654-e5c2371c833c",
+      "name": "หูตั้ง",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/hutang-dog38-photoa.jpg",
+      "sourceSha256": "252352e53a1b11510cc5afb79ee9f7db328a162779463d9d54cafc330352c612"
+    },
+    {
+      "dogId": "af3a29f0-75a2-4db8-b045-8a1a8a48a0eb",
+      "name": "หูพับ",
+      "decision": "keep-original",
+      "reason": "Clean outdoor setting or existing studio portrait: retain original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/dog-37-photoa.jpg",
+      "sourceSha256": "f08f429f788d641fcdadb24a52092b4f13d82b148425276faa922a794945d4a6"
+    },
+    {
+      "dogId": "1db8e781-f539-4758-9c06-19c11d305c37",
+      "name": "เฮงเฮง (hong hong)",
+      "decision": "studio-cover",
+      "reason": "Distracting shelter surroundings; neutral studio cover reviewed against original.",
+      "sourceUrl": "https://media.pawjaipet.com/file/pawjai/pawjaidogs/hong-hong-dog58-photob.jpg",
+      "sourceSha256": "df1b8428f7f6a288dcd2922ec69e98bdd09f36a16ae7413ee1730d89127d124e"
+    }
+  ]
+}

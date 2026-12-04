@@ -5,6 +5,8 @@ export type DogMediaItem = {
   isCover: boolean;
   posterUrl: string | null;
   publicUrl: string | null;
+  /** Original cover retained when a reviewed background edit is displayed. */
+  originalPublicUrl?: string | null;
   sortOrder: number;
   storagePath?: string | null;
   type: "photo" | "video";
@@ -81,7 +83,7 @@ export function buildDogMediaItems({
 }: {
   photos: Pick<DogPhoto, "id" | "is_cover" | "public_url" | "sort_order" | "storage_path">[];
   traits: Pick<DogTrait, "trait_type" | "trait_value">[];
-}) {
+}): DogMediaItem[] {
   const manifestItems = parseDogMediaManifest(traits);
   if (manifestItems.length > 0) return manifestItems;
 

@@ -16,6 +16,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import type { DogPhoto, DogTrait } from "@/types/database";
 import { canonicalizeBreedLabel } from "@/utils/dog-breeds";
 import { buildDogMediaItems, normalizeDogMediaUrl } from "@/utils/dog-media";
+import { applyDogStudioCover } from "@/utils/dog-studio-covers";
 import { dogProfileJsonLd } from "@/utils/json-ld";
 import { hasSupabaseAuthCookies } from "@/utils/supabase/auth-cookies";
 import { NOINDEX_ROBOTS, canonicalUrl } from "@/utils/seo";
@@ -147,7 +148,7 @@ export default async function DogProfilePage({
   const traits: DogTrait[] = traitsData ?? [];
   const coverVideoUrl = traits.find((t) => t.trait_type === "cover_video_url")?.trait_value ?? null;
   const coverVideoPosterUrl = traits.find((t) => t.trait_type === "cover_video_poster_url")?.trait_value ?? null;
-  const mediaItems = buildDogMediaItems({ photos, traits });
+  const mediaItems = applyDogStudioCover(dog.id, dog.adoption_status, buildDogMediaItems({ photos, traits }));
 
   // Order: cover photo first, then by sort_order
   const orderedPhotos = [...photos].sort((a, b) => {

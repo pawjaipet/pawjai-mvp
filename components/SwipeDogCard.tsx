@@ -81,7 +81,7 @@ export default function SwipeDogCard({
     sortOrder: photo.sort_order,
     type: "photo" as const,
   }));
-  const orderedMedia = dog.media?.length
+  const orderedMedia: DogMediaItem[] = dog.media?.length
     ? dog.media
     : dog.video?.public_url
       ? [
@@ -141,7 +141,7 @@ export default function SwipeDogCard({
                   videoUrl={item.publicUrl}
                 />
               ) : item.type === "photo" && item.publicUrl ? (
-                <DogCardPhoto src={item.publicUrl} alt={dog.name} first={i === 0} active={isActive} />
+                <DogCardPhoto key={item.publicUrl} src={item.publicUrl} originalSrc={item.originalPublicUrl} alt={dog.name} first={i === 0} active={isActive} />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-6xl select-none">🐾</div>
               )}

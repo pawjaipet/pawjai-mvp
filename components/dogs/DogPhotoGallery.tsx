@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import DogVideoFrame from "@/components/dogs/DogVideoFrame";
+import DogCardPhoto from "@/components/dogs/DogCardPhoto";
 import { normalizeDogMediaUrl, type DogMediaItem } from "@/utils/dog-media";
 
 interface Photo {
@@ -86,6 +87,8 @@ export default function DogPhotoGallery({ photos, dogName, media, videoUrl, vide
                 posterUrl={item.posterUrl}
                 videoUrl={item.publicUrl}
               />
+            ) : item.publicUrl && item.originalPublicUrl ? (
+              <DogCardPhoto key={item.publicUrl} src={item.publicUrl} originalSrc={item.originalPublicUrl} showOriginalLink alt={dogName} first={i === 0} active={i === activeIdx} />
             ) : item.publicUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
