@@ -19,7 +19,8 @@ The founder requested softer, neutral grey-white studio backgrounds for distract
 
 ## Validation
 
-- `npm run verify`: passed, 284 tests; 16 existing lint warnings, no lint errors. Audit reports one moderate Next.js dependency advisory group; the configured high-severity gate passes.
+- `npm run verify`: passed, 299 tests after integration with main's dog-birth-month fix; 16 existing lint warnings, no lint errors. Audit reports one moderate Next.js dependency advisory group; the configured high-severity gate passes.
+- Release follow-up on 5 December: the audit newly flagged GHSA-37g9-w4hg-h9qr in the existing transitive `ws` dependency. Updated only its lockfile entry from 8.21.0 to 8.23.1 within Supabase Realtime's existing permitted range, in a separate release-check commit. No dependency API or application logic changed.
 - `npm run build`: passed after the installed Next.js security-notice retry. Next.js recommends a security upgrade; dependencies were kept outside this cover-photo change.
 - Local production build checked at a 390 x 844 mobile viewport: Daniel and Omega edited covers, Daniel English/Thai labels and original link, unchanged Daniel gallery photos, Thalia's original outdoor cover, and Nana's edited feed cover. No real booking, save or donation was submitted.
 - Seven focused regression tests cover selection guards, unchanged media, asset decoding/size, cached-image hydration, failed/slow fallback, bilingual disclosure and link placement.
