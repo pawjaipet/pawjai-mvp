@@ -46,21 +46,24 @@ export default function BottomNavBar() {
     >
       <div className="flex items-center justify-around h-[70px] px-2">
         {TABS.map(({ href, label, Icon }) => {
+          const highlight = href === "/filter" && (pathname === "/" || pathname === "/swipe");
           const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
               key={href}
               href={href}
               onClick={closeAuthModal}
-              className="flex flex-col items-center justify-center flex-1 h-full transition-colors active:bg-[#d6c8ad]/20"
+              className={`flex flex-col items-center justify-center flex-1 transition-colors ${highlight
+                ? "h-14 rounded-2xl bg-[#a8475a] text-white shadow-md active:bg-[#88394a]"
+                : "h-full active:bg-[#d6c8ad]/20"}`}
             >
               <Icon
                 size={24}
-                className={`mb-1 transition-colors ${active ? "text-[#cd8188]" : "text-[#65584f]/60"}`}
+                className={`mb-1 transition-colors ${highlight ? "text-white font-bold" : active ? "text-[#cd8188]" : "text-[#65584f]/60"}`}
                 strokeWidth={2}
                 aria-hidden="true"
               />
-              <span className={`text-[11px] transition-colors ${active ? "text-[#cd8188] font-semibold" : "text-[#65584f]/60 font-medium"}`}>
+              <span className={`text-[11px] transition-colors ${highlight ? "text-white font-bold" : active ? "text-[#cd8188] font-semibold" : "text-[#65584f]/60 font-medium"}`}>
                 {t(label)}
               </span>
             </Link>

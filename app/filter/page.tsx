@@ -4,12 +4,13 @@ import { trackGA } from "@/utils/google-analytics";
 
 import { useState, useEffect, useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, PawPrint } from "lucide-react";
+import { CheckCircle2, PawPrint, Search } from "lucide-react";
 import { getSavedFilterPreferences, saveFilterPreferences } from "@/app/actions/preferences";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { translateAgeLabel, translateDogValue } from "@/components/i18n/translations";
-import { DOG_FILTER_BREED_OPTIONS } from "@/utils/dog-breeds";
+import { describeDog } from "@/utils/describe-dog";
+import { DOG_BREED_OPTIONS, DOG_FILTER_BREED_OPTIONS } from "@/utils/dog-breeds";
 import { createClient } from "@/utils/supabase/client";
 
 // Questions matching Figma FilterPage.tsx exactly
@@ -206,6 +207,17 @@ function clearLocal() {
 
 export default function FilterPage() {
   const router = useRouter();
+  const [description, setDescription] = useState("");
+  const edited = useRef(false);
+  const match = describeDog(description, DOG_BREED_OPTIONS);
+
+  function applyDescription() {
+    if (!match) return;
+    edited.current = true;
+    setSelectedAnswers(match.answers);
+    setAgeRange(match.age);
+    setDescription("");
+  }
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string[]>>({});
   const [ageRange, setAgeRange] = useState<[number, number]>([2, 4]);
   const [isDragging, setIsDragging] = useState<"min" | "max" | null>(null);
@@ -239,7 +251,7 @@ export default function FilterPage() {
 
     async function loadSavedPreferences() {
       const saved = await getSavedFilterPreferences();
-      if (!active || !saved) return;
+      if (!active || !saved || edited.current) return;
       setSelectedAnswers((current) => ({ ...current, ...saved }));
       const savedAgeRange = parseAgeAnswer(saved[1]?.[0]);
       if (savedAgeRange) setAgeRange(savedAgeRange);
@@ -287,6 +299,7 @@ export default function FilterPage() {
   }, [isDragging, ageRange]);
 
   const toggleOptionFor = (qIdx: number, option: string) => {
+    edited.current = true;
     const q = questions[qIdx];
     if (!q) return;
     const current = selectedAnswers[qIdx] ?? [];
@@ -307,6 +320,8 @@ export default function FilterPage() {
 
   const resetFilter = async () => {
     try {
+    edited.current = true;
+    setDescription("");
     clearLocal();
     setSelectedAnswers({});
     setAgeRange([0, 7]);
@@ -326,24 +341,28 @@ export default function FilterPage() {
   };
 
   const finishAndSave = () => {
-    trackGA("matching_apply", { answered_count: Object.keys(selectedAnswers).length });
+    if (description.trim() && !match) return;
+    const answers = match?.answers ?? selectedAnswers;
+    const range = match?.age ?? ageRange;
+    if (match) applyDescription();
+    trackGA("matching_apply", { answered_count: Object.keys(answers).length });
     // Map question indices to backend-supported preference fields.
-    const sizeQ = selectedAnswers[0] ?? [];         // Q0: size cards
-    const energyQ = selectedAnswers[3] ?? [];        // Q3: activity cards
-    const kidsQ = selectedAnswers[10] ?? [];         // Q10: kids
-    const dogsQ = selectedAnswers[8] ?? [];          // Q8: other dogs
-    const catsQ = selectedAnswers[9] ?? [];          // Q9: cats
+    const sizeQ = answers[0] ?? [];         // Q0: size cards
+    const energyQ = answers[3] ?? [];        // Q3: activity cards
+    const kidsQ = answers[10] ?? [];         // Q10: kids
+    const dogsQ = answers[8] ?? [];          // Q8: other dogs
+    const catsQ = answers[9] ?? [];          // Q9: cats
 
     // Ensure all 12 answers are persisted locally before navigation.
-    saveToLocal(selectedAnswers, ageRange);
+    saveToLocal(answers, range);
 
     startTransition(async () => {
       setSaveError("");
       try {
-      const activeAgeRange = ageRange[0] === 0 && ageRange[1] >= 7 ? undefined : ageRange;
+      const activeAgeRange = range[0] === 0 && range[1] >= 7 ? undefined : range;
       const result = await saveFilterPreferences({
         ageRange: activeAgeRange,
-        fullAnswers: selectedAnswers,
+        fullAnswers: answers,
         sizes: sizeQ,
         energyLevels: energyQ,
         goodWithKids: kidsQ.includes("Kid-friendly") ? true : kidsQ.length > 0 ? false : null,
@@ -368,12 +387,16 @@ export default function FilterPage() {
     <>
       {saveError ? <p role="alert" className="fixed left-4 right-4 top-4 z-[100] mx-auto max-w-lg rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">{saveError}</p> : null}
       <ScrollFilter
+        description={description}
+        setDescription={setDescription}
+        match={match}
+        applyDescription={applyDescription}
         answers={selectedAnswers}
         ageRange={ageRange}
         onToggle={toggleOptionFor}
-        onAgeChange={setAgeRange}
+        onAgeChange={range => { edited.current = true; setAgeRange(range); }}
         sliderRef={sliderRef}
-        setIsDragging={setIsDragging}
+        setIsDragging={side => { edited.current = true; setIsDragging(side); }}
         onShowDogs={finishAndSave}
         onReset={resetFilter}
         getAgeLabel={getAgeLabel}
@@ -385,6 +408,10 @@ export default function FilterPage() {
 const M = "Montserrat, sans-serif";
 
 interface ScrollFilterProps {
+  description: string;
+  setDescription: (value: string) => void;
+  match: ReturnType<typeof describeDog>;
+  applyDescription: () => void;
   answers: Record<number, string[]>;
   ageRange: [number, number];
   onToggle: (qIdx: number, option: string) => void;
@@ -397,6 +424,10 @@ interface ScrollFilterProps {
 }
 
 function ScrollFilter({
+  description,
+  setDescription,
+  match,
+  applyDescription,
   answers,
   ageRange,
   onToggle,
@@ -410,6 +441,12 @@ function ScrollFilter({
   const minPercent = (ageRange[0] / 7) * 100;
   const maxPercent = (ageRange[1] / 7) * 100;
   const { language, t } = useLanguage();
+  const th = language === "th";
+  const searching = Boolean(description.trim());
+  const preview = match ? Object.values(match.answers).flat().map(label => translateDogValue(label, language)) : [];
+  if (match && (match.age[0] || match.age[1] !== 7)) {
+    preview.push(translateAgeLabel(getAgeLabel(...match.age), language));
+  }
   const [isResetting, setIsResetting] = useState(false);
   const [showResetNotice, setShowResetNotice] = useState(false);
 
@@ -476,6 +513,42 @@ function ScrollFilter({
 
       {/* Stacked questions */}
       <div className="px-[20px] pt-[18px]" style={{ paddingBottom: "150px" }}>
+        <section className="mb-6 rounded-3xl border border-[#ecd3d4] bg-white p-4 text-[#65584f] shadow-sm">
+          <label htmlFor="description" className="flex items-center gap-2 text-base font-bold">
+            <Search size={19} className="text-[#a8475a]" aria-hidden />
+            {th ? "บอกเราว่าชอบน้องหมาแบบไหน" : "Describe your dog"}
+          </label>
+          <input
+            id="description"
+            type="search"
+            maxLength={250}
+            value={description}
+            onChange={event => setDescription(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === "Enter" && !event.nativeEvent.isComposing && match) onShowDogs();
+            }}
+            placeholder={th ? "เช่น ตัวเล็ก ใจเย็น อยู่กับแมวได้" : "Small, calm and good with cats"}
+            className="my-3 w-full rounded-xl border border-[#d6c8ad] px-3 py-3 text-base focus:outline-[#a8475a]"
+          />
+          <div role="status" className="text-xs leading-5">
+            {match ? (
+              <>
+                <p>{th ? "ค้นหาโดยใช้เฉพาะตัวกรองเหล่านี้แทนชุดเดิม" : "Search replaces your filters with just these matches."}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {preview.map(label => <span key={label} className="rounded-full bg-[#fbecee] px-3 py-1 font-semibold text-[#87374a]">{label}</span>)}
+                </div>
+              </>
+            ) : searching
+              ? (th ? "ลองระบุสิ่งที่ชอบ เช่น ตัวเล็ก ขี้เล่น หรือล้างข้อความเพื่อเลือกเอง" : "Try positive traits like “small” or “playful”, or clear the text to filter manually.")
+              : (th ? "ลองระบุขนาด สายพันธุ์ นิสัย หรือการเข้ากับสัตว์อื่น" : "Try a size, breed, temperament or how they get along with other pets.")}
+          </div>
+          {match && (
+            <button type="button" onClick={applyDescription} className="mt-3 w-full rounded-xl border border-[#a8475a] py-2.5 text-sm font-semibold text-[#91394c]">
+              {th ? "ใช้ตัวกรองเหล่านี้แล้วปรับเพิ่ม" : "Use these filters and refine"}
+            </button>
+          )}
+        </section>
+        <fieldset inert={searching} disabled={searching} className="min-w-0 disabled:opacity-50">
         {questions.map((q, qIdx) => {
           const selections = answers[qIdx] ?? [];
           return (
@@ -583,6 +656,7 @@ function ScrollFilter({
             </section>
           );
         })}
+        </fieldset>
       </div>
 
       {/* Sticky Show Dogs bottom (above bottom nav) */}
@@ -599,8 +673,9 @@ function ScrollFilter({
       >
         <button
           type="button"
+          disabled={searching && !match}
           onClick={onShowDogs}
-          className="w-full h-[54px] rounded-[18px] flex items-center justify-center gap-[9px] text-[15px] font-bold transition-all active:scale-[0.98]"
+          className="disabled:opacity-50 w-full h-[54px] rounded-[18px] flex items-center justify-center gap-[9px] text-[15px] font-bold transition-all active:scale-[0.98]"
           style={{ background: "#cd8188", color: "white", pointerEvents: "auto", fontFamily: M, boxShadow: "0 8px 22px rgba(205,129,136,0.34)" }}
         >
           <PawPrint aria-hidden="true" size={18} strokeWidth={2.4} />
