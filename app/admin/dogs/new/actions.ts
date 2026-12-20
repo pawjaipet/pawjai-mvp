@@ -768,7 +768,7 @@ export async function unlockAdminGateAction(
   _formData: FormData,
 ): Promise<AdminGateState> {
   return {
-    message: "Admin access now requires the PawJai Google account.",
+    message: "Sign in with your own PawJai admin email and password.",
     status: "error",
   };
 }

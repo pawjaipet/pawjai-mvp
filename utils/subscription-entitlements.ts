@@ -43,7 +43,6 @@ export async function resolveSubscriptionEntitlementForUser(
   const grantNumber = grant.grant_number;
   const { error: metadataError } = await admin.auth.admin.updateUserById(user.id, {
     app_metadata: {
-      ...user.app_metadata,
       pawjai_launch_premium: true,
       pawjai_launch_premium_number: grantNumber,
     },

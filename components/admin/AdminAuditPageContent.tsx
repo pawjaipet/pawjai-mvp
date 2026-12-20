@@ -21,6 +21,8 @@ function formatDateTime(value: string) {
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
+    timeZone: "Asia/Bangkok",
+    timeZoneName: "short",
     month: "short",
     year: "numeric",
   });
@@ -103,6 +105,18 @@ export async function AdminAuditPageContent({
   const profileMap = new Map((profiles ?? []).map((profile) => [profile.id, profile as ProfileSummary]));
   const shelterMap = new Map((shelters ?? []).map((shelter) => [shelter.id, shelter as ShelterSummary]));
 
+  // Resolve founder identities on the HQ view only. Shared shelter events
+  // must never expose personal founder emails in the partner portal.
+  const actorEmails = new Map<string, string>();
+  if (adminContext.isGlobalAdmin) {
+    const founderIds = new Set(events.filter(event => event.actor_role === "admin").map(event => event.actor_profile_id));
+    await Promise.all([...founderIds].map(async id => {
+      if (!id) return;
+      const { data } = await admin.auth.admin.getUserById(id);
+      if (data.user?.email) actorEmails.set(id, data.user.email);
+    }));
+  }
+
   const pageContent = (
     <>
         {unavailable ? (
@@ -126,6 +140,7 @@ export async function AdminAuditPageContent({
                 const profile = event.actor_profile_id ? profileMap.get(event.actor_profile_id) : null;
                 const shelter = event.shelter_id ? shelterMap.get(event.shelter_id) : null;
                 const details = metadataSummary(event.metadata);
+                const actorEmail = event.actor_profile_id && actorEmails.get(event.actor_profile_id);
 
                 return (
                   <article className="grid gap-4 px-5 py-4 text-sm text-[#65584f] md:grid-cols-[1.1fr_1fr_1fr_1.4fr]" key={event.id}>
@@ -135,7 +150,7 @@ export async function AdminAuditPageContent({
                     </div>
                     <div>
                       <p className="font-semibold text-[#65584f]">{profile?.full_name ?? event.actor_role}</p>
-                      <p className="mt-1 text-xs text-[#65584f]">{event.actor_role.replace("_", " ")}</p>
+                      <p className="mt-1 break-all text-xs text-[#65584f]">{actorEmail || event.actor_role.replace("_", " ")}</p>
                     </div>
                     <div>
                       <p className="font-semibold text-[#65584f]">{shelter?.name ?? "Platform"}</p>
@@ -158,7 +173,7 @@ export async function AdminAuditPageContent({
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#cd8188]">Audit</p>
           <h2 className="mt-2 text-3xl font-semibold text-[#65584f]">Audit log</h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[#65584f]/75">
-            Review privileged changes across bookings, listings, shelter settings, ads, and PawJai content.
+            Review admin sign-ins, password changes and activity across PawJai. Times are shown in Bangkok time.
           </p>
         </section>
         {pageContent}

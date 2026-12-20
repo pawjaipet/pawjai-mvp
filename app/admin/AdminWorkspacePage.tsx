@@ -26,7 +26,7 @@ export default async function AdminWorkspacePage({
   searchParams?: Promise<{ bookingView?: string; message?: string; newDogId?: string; newDogState?: string; role?: string; shelter?: string; view?: string; visitBucket?: string }>;
 }) {
   const resolvedSearchParams = await searchParams;
-  await requireGlobalAdmin(buildAdminReturnTo(resolvedSearchParams));
+  const admin = await requireGlobalAdmin(buildAdminReturnTo(resolvedSearchParams));
 
   if (resolvedSearchParams?.view === "about") {
     redirect("/admin/aboutcontent");
@@ -36,6 +36,7 @@ export default async function AdminWorkspacePage({
 
   return (
     <AdminReorgDraftPanel
+      adminEmail={admin.userEmail}
       data={data}
       initialBookingWorkspaceView={resolvedSearchParams?.bookingView}
       initialVisitBucket={resolvedSearchParams?.visitBucket}

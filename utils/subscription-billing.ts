@@ -57,7 +57,6 @@ async function setAuthSubscriptionTier(userId: string, tier: SubscriptionTier) {
 
   const { error: updateError } = await admin.auth.admin.updateUserById(userId, {
     app_metadata: {
-      ...data.user.app_metadata,
       pawjai_subscription_tier: tier,
     },
   });

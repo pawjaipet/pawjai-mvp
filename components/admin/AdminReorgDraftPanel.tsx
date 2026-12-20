@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { useRouter, useSearchParams } from "next/navigation";
 import AdCard from "@/components/AdCard";
+import { AdminAccountControls } from "@/components/admin/AdminAccountForms";
 import {
   Bone,
   Banknote,
@@ -3693,6 +3694,7 @@ function isVisitBucket(value: string | undefined): value is VisitBucket {
 
 export default function AdminReorgDraftPanel({
   accountSettingsHref,
+  adminEmail,
   data,
   initialMainTab,
   initialBookingWorkspaceView,
@@ -3707,6 +3709,7 @@ export default function AdminReorgDraftPanel({
   workspaceBaseHref = ADMIN_RETURN_TO,
 }: {
   accountSettingsHref?: string;
+  adminEmail?: string | null;
   data?: AdminDraftData;
   initialBookingWorkspaceView?: string;
   initialVisitBucket?: string;
@@ -3877,9 +3880,12 @@ export default function AdminReorgDraftPanel({
           ) : lockRoleView ? (
             null
           ) : (
-            <div className="flex flex-wrap gap-2">
-              <PillButton active={role === "pawjai"} onClick={() => selectRoleView("pawjai")}>View as PawJai</PillButton>
-              <PillButton active={role === "shelter"} onClick={() => selectRoleView("shelter")}>View as shelter</PillButton>
+            <div className="flex max-w-full flex-col gap-3 lg:w-[22rem] lg:shrink-0 lg:items-end">
+              {!isShelterPortal && <AdminAccountControls email={adminEmail} />}
+              <div className="flex flex-wrap gap-2">
+                <PillButton active={role === "pawjai"} onClick={() => selectRoleView("pawjai")}>View as PawJai</PillButton>
+                <PillButton active={role === "shelter"} onClick={() => selectRoleView("shelter")}>View as shelter</PillButton>
+              </div>
             </div>
           )}
           </div>
@@ -4056,7 +4062,7 @@ export default function AdminReorgDraftPanel({
         <footer className="mt-6 rounded-[24px] border border-[#d6c8ad] bg-white p-4 text-sm leading-6 text-[#65584f]">
           {isShelterPortal
             ? "This workspace is limited to your shelter account and its linked records."
-            : "This workspace is limited to the PawJai Google admin session. Deep workflow links now keep PawJai admin and shelter portal users in their own lanes."}
+            : "Use your own PawJai admin account so the audit log can identify your changes."}
         </footer>
       </div>
     </main>

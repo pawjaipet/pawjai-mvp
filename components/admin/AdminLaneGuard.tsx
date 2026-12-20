@@ -24,7 +24,7 @@ export default function AdminLaneGuard() {
         if (!response.ok || disposed) return;
 
         const result = await response.json() as WorkspaceLaneResponse;
-        if (result.lane === "shelter") {
+        if (result.lane === "shelter" || result.lane === "public") {
           if (window.location.pathname === "/admin/login") return;
 
           const nextPath = `${window.location.pathname}${window.location.search}`;

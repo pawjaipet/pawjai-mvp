@@ -41,4 +41,5 @@ export async function logAdminAuditEvent({
       targetTable,
     });
   }
+  return !error;
 }

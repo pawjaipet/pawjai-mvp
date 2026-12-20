@@ -9,6 +9,7 @@ type RateLimitInput = {
   identifier: string;
   limit: number;
   windowSeconds: number;
+  required?: boolean;
 };
 
 function hashIdentifier(value: string) {
@@ -40,6 +41,7 @@ export async function assertRateLimit({
   identifier,
   limit,
   windowSeconds,
+  required = false,
 }: RateLimitInput) {
   const normalizedIdentifier = identifier.trim().toLowerCase() || "anonymous";
   const identifierHash = hashIdentifier(`${action}:${normalizedIdentifier}`);
@@ -62,7 +64,7 @@ export async function assertRateLimit({
       return;
     }
 
-    if (isMissingRateLimitTableError(insertError)) {
+    if (!required && isMissingRateLimitTableError(insertError)) {
       console.warn("Rate limit table is not available yet; allowing request.", { action });
       return;
     }
@@ -78,7 +80,7 @@ export async function assertRateLimit({
       .maybeSingle();
 
     if (readError) {
-      if (isMissingRateLimitTableError(readError)) {
+      if (!required && isMissingRateLimitTableError(readError)) {
         console.warn("Rate limit table is not available yet; allowing request.", { action });
         return;
       }
@@ -106,7 +108,7 @@ export async function assertRateLimit({
       .select("bucket_key");
 
     if (updateError) {
-      if (isMissingRateLimitTableError(updateError)) {
+      if (!required && isMissingRateLimitTableError(updateError)) {
         console.warn("Rate limit table is not available yet; allowing request.", { action });
         return;
       }

@@ -13,7 +13,7 @@ test("real staff sessions are used and legacy phrase cookies are ignored", () =>
   assert.ok(realSessionCheck > -1);
   assert.equal(auth.includes("cookieStore.getAll(ADMIN_GATE_COOKIE)"), false);
   assert.equal(auth.includes("cookieStore.getAll(ADMIN_DRAFT_COOKIE)"), false);
-  assert.match(auth, /isPawjaiGoogleAdminUser/);
+  assert.match(auth, /activeFounder/);
   assert.match(auth, /context\.role === "shelter_admin"/);
   assert.match(auth, /redirectShelterAccountToPortal/);
 });

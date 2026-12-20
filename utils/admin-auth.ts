@@ -2,8 +2,10 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { activeFounder, founderContext, hasAdminSignIn } from "@/utils/admin-identity";
 import { canAccessShelter } from "@/utils/admin-authorization";
 import { getAdminCookieDomains } from "@/utils/admin-cookie-scope";
+import { isSupabaseAuthCookieName } from "@/utils/supabase/auth-cookies";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 import type { Database } from "@/types/database";
@@ -12,7 +14,6 @@ const ADMIN_GATE_COOKIE = "pawjai_admin_gate_unlocked";
 const ADMIN_DRAFT_COOKIE = "pawjai_admin_draft_unlocked";
 const ADMIN_GATE_COOKIE_PATHS = ["/", "/admin", "/booking"];
 const ADMIN_DRAFT_COOKIE_PATHS = ["/", "/admindraft", "/booking"];
-const DEFAULT_PAWJAI_ADMIN_GOOGLE_EMAIL = "pawjaipet@gmail.com";
 
 export type AdminAuthContext = {
   fullName: string | null;
@@ -26,12 +27,6 @@ export type AdminAuthContext = {
 type AdminAuthContextOptions = {
   includePhraseGate?: boolean;
 };
-
-export function getPawjaiAdminGoogleEmail() {
-  return (process.env.PAWJAI_ADMIN_GOOGLE_EMAIL || DEFAULT_PAWJAI_ADMIN_GOOGLE_EMAIL)
-    .trim()
-    .toLowerCase();
-}
 
 export function sanitizeAdminNextPath(value: string | null | undefined) {
   const fallback = "/admin";
@@ -66,38 +61,6 @@ export function buildAdminLoginPath(nextPath = "/admin") {
   return `/admin/login?${params.toString()}`;
 }
 
-type AuthIdentity = {
-  provider?: string | null;
-};
-
-type AuthenticatedUser = {
-  app_metadata?: {
-    provider?: unknown;
-    providers?: unknown;
-  } | null;
-  email?: string | null;
-  identities?: AuthIdentity[] | null;
-};
-
-function userSignedInWithGoogle(user: AuthenticatedUser) {
-  const appProvider = typeof user.app_metadata?.provider === "string"
-    ? user.app_metadata.provider
-    : "";
-  const appProviders = Array.isArray(user.app_metadata?.providers)
-    ? user.app_metadata.providers
-    : [];
-
-  return appProvider === "google"
-    || appProviders.includes("google")
-    || Boolean(user.identities?.some((identity) => identity.provider === "google"));
-}
-
-export function isPawjaiGoogleAdminUser(user: AuthenticatedUser | null | undefined) {
-  if (!user?.email) return false;
-  return user.email.trim().toLowerCase() === getPawjaiAdminGoogleEmail()
-    && userSignedInWithGoogle(user);
-}
-
 export async function getAdminAuthContext(options: AdminAuthContextOptions = {}): Promise<AdminAuthContext | null> {
   void options;
   const supabase = await createClient();
@@ -113,15 +76,12 @@ export async function getAdminAuthContext(options: AdminAuthContextOptions = {})
       .eq("id", user.id)
       .maybeSingle();
 
-    if (isPawjaiGoogleAdminUser(user)) {
-      return {
-        fullName: profile?.full_name ?? "PawJai Admin",
-        isGlobalAdmin: true,
-        role: "admin",
-        shelterIds: [],
-        userEmail: user.email ?? null,
-        userId: user.id,
-      };
+    if (profile && profile.role !== "shelter_admin" && activeFounder(user)) {
+      const { data } = await supabase.auth.getClaims();
+      const claims = data?.claims;
+      if (claims?.sub === user.id && claims.session_id && await hasAdminSignIn(user, claims.session_id)) {
+        return founderContext(user, profile.full_name);
+      }
     }
 
     if (profile?.role === "shelter_admin") {
@@ -190,9 +150,14 @@ export async function isAdminGateOpen() {
 
 export async function closeAdminGate() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
-
   const cookieStore = await cookies();
+  const result = await supabase.auth.signOut({ scope: "local" }).catch(() => ({ error: true }));
+  if (result.error) {
+    // A failed remote logout may leave the browser authenticated.
+    for (const cookie of cookieStore.getAll()) {
+      if (isSupabaseAuthCookieName(cookie.name)) cookieStore.delete(cookie.name);
+    }
+  }
   const cookieDomains = await getAdminCookieDomains();
   for (const { name, paths } of [
     { name: ADMIN_GATE_COOKIE, paths: ADMIN_GATE_COOKIE_PATHS },
@@ -213,6 +178,7 @@ export async function closeAdminGate() {
       }
     }
   }
+  return !result.error;
 }
 
 export async function openAdminGate() {

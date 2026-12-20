@@ -27,22 +27,22 @@ test("PawJai admin can preview and switch between every shelter without entering
   assert.equal(editSource.includes("gateReturnTo"), true);
 });
 
-test("/admin requires the PawJai Google admin session before loading data", () => {
+test("/admin requires a verified PawJai admin sign-in before loading data", () => {
   const pageSource = readFileSync(new URL("../app/admin/AdminWorkspacePage.tsx", import.meta.url), "utf8");
   const layoutSource = readFileSync(new URL("../app/admin/layout.tsx", import.meta.url), "utf8");
   const authSource = readFileSync(new URL("../utils/admin-auth.ts", import.meta.url), "utf8");
-  const loginSource = readFileSync(new URL("../components/admin/AdminGoogleLogin.tsx", import.meta.url), "utf8");
+  const loginSource = readFileSync(new URL("../components/admin/AdminPasswordLogin.tsx", import.meta.url), "utf8");
 
   assert.equal(pageSource.includes("requireGlobalAdmin"), true);
   assert.equal(pageSource.includes("<AdminDraftGate"), false);
   assert.equal(pageSource.includes("loadAdminDraftData"), true);
   assert.equal(layoutSource.includes("AdminLaneGuard"), true);
   assert.equal(layoutSource.includes('redirect(await getShelterPortalTarget'), false);
-  assert.equal(authSource.includes("DEFAULT_PAWJAI_ADMIN_GOOGLE_EMAIL"), true);
-  assert.equal(authSource.includes("isPawjaiGoogleAdminUser"), true);
+  assert.equal(authSource.includes("hasAdminSignIn"), true);
+  assert.equal(authSource.includes("activeFounder"), true);
   assert.equal(authSource.includes("redirect(buildAdminLoginPath(nextPath))"), true);
-  assert.equal(loginSource.includes("completeAdminGoogleLogin"), true);
-  assert.equal(loginSource.includes("signInWithIdToken"), true);
+  assert.equal(loginSource.includes("signInAdmin"), true);
+  assert.equal(loginSource.includes("signInWithIdToken"), false);
 });
 
 test("/shelter supports real shelter account login and scoped shelter mode", () => {
@@ -97,7 +97,7 @@ test("legacy admin reorg draft route redirects to /admin", () => {
   assert.equal(source.includes('redirect("/admin")'), true);
 });
 
-test("admin direct pages route through the shared Google admin guard", () => {
+test("admin direct pages route through the shared admin guard", () => {
   const aboutSource = readFileSync(new URL("../app/admin/aboutcontent/page.tsx", import.meta.url), "utf8");
   const accountsSource = readFileSync(new URL("../app/admin/accounts/page.tsx", import.meta.url), "utf8");
   const adsSource = readFileSync(new URL("../app/admin/ads/page.tsx", import.meta.url), "utf8");
@@ -377,7 +377,7 @@ test("admin and adopter navigation cannot leak a shelter session into PawJai adm
   assert.equal(adminDogPageSource.includes("requireGlobalAdmin"), true);
   assert.equal(adminBookingsPageSource.includes('redirect("/admin?view=bookings")'), true);
   assert.equal(authSource.includes("adminGateOpen || adminDraftOpen"), false);
-  assert.equal(authSource.includes("isPawjaiGoogleAdminUser(user)"), true);
+  assert.equal(authSource.includes("activeFounder(user)"), true);
   for (const routePrefix of ["/admin", "/admindraft", "/ads", "/booking", "/doglistings", "/shelter"]) {
     assert.equal(bottomNavSource.includes(`"${routePrefix}"`), true);
   }

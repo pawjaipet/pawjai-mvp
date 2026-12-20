@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Bone, PawPrint, ShieldCheck } from "lucide-react";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+import { AdminAccountControls } from "@/components/admin/AdminAccountForms";
 import {
   AdminWorkspaceNav,
   type AdminWorkspaceNavItem,
@@ -93,19 +94,22 @@ export default function PawjaiWorkspaceShell({
             </div>
           </div>
           {isAdminShell ? (
-            <div className="flex shrink-0 flex-wrap gap-2">
-              <Link
-                className="inline-flex items-center justify-center rounded-full bg-[#cd8188] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(205,129,136,0.22)]"
-                href="/admin"
-              >
-                View as PawJai
-              </Link>
-              <Link
-                className="inline-flex items-center justify-center rounded-full border border-[#d6c8ad] bg-white px-5 py-2.5 text-sm font-semibold text-[#65584f] transition hover:bg-[#f5f1e8]"
-                href="/admin?role=shelter"
-              >
-                View as shelter
-              </Link>
+            <div className="flex max-w-full flex-col gap-3 lg:w-[22rem] lg:shrink-0 lg:items-end">
+              <AdminAccountControls />
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  className="inline-flex items-center justify-center rounded-full bg-[#cd8188] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(205,129,136,0.22)]"
+                  href="/admin"
+                >
+                  View as PawJai
+                </Link>
+                <Link
+                  className="inline-flex items-center justify-center rounded-full border border-[#d6c8ad] bg-white px-5 py-2.5 text-sm font-semibold text-[#65584f] transition hover:bg-[#f5f1e8]"
+                  href="/admin?role=shelter"
+                >
+                  View as shelter
+                </Link>
+              </div>
             </div>
           ) : actions || isShelterShell ? (
             <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -130,7 +134,7 @@ export default function PawjaiWorkspaceShell({
 
         {active ? (
           <footer className="mt-6 rounded-[24px] border border-[#d6c8ad] bg-white p-4 text-sm leading-6 text-[#65584f]">
-            This workspace is limited to the PawJai Google admin session. Deep workflow links keep PawJai admin and shelter portal users in their own lanes.
+            Use your own PawJai admin account so the audit log can identify your changes.
           </footer>
         ) : null}
       </div>
